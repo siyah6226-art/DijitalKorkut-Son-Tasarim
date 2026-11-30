@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Java kur
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -24,6 +24,11 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Android dosyalarını oluştur
+        run: |
+          rm -rf android
+          flutter create --platforms=android .
 
       - name: Paketleri yükle
         run: flutter pub get
