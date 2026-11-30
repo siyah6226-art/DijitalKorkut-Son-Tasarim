@@ -1,7 +1,7 @@
-
+```yaml
 name: Android APK Olustur
 
-on:
+"on":
   workflow_dispatch:
   push:
     branches:
@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Java kur
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
@@ -40,8 +40,20 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease -x lintRelease
 
+      - name: APK dosyasını bul
+        run: |
+          mkdir -p apk
+          APK=$(find . -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "APK dosyası bulunamadı!"
+            exit 1
+          fi
+          echo "Bulunan APK: $APK"
+          cp "$APK" apk/Dijital-Korkut.apk
+
       - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
           name: Dijital-Korkut-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: apk/Dijital-Korkut.apk
+```
