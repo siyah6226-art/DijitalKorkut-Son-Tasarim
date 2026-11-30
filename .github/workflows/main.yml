@@ -37,17 +37,19 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease -x lintRelease
+          ./gradlew :app:assembleRelease -x :app:lintVitalAnalyzeRelease -x :app:lintVitalRelease -x :app:lintRelease
 
       - name: APK dosyasını bul
         run: |
           mkdir -p apk
+          echo "APK dosyaları aranıyor..."
+          find . -type f -name "*.apk" -print
           APK=$(find . -type f -name "*.apk" | head -n 1)
           if [ -z "$APK" ]; then
-            echo "APK dosyası bulunamadı!"
+            echo "HATA: APK dosyası oluşturulamadı."
             exit 1
           fi
-          echo "Bulunan APK: $APK"
+          echo "Bulunan dosya: $APK"
           cp "$APK" apk/Dijital-Korkut.apk
 
       - name: APK dosyasını yükle
@@ -55,4 +57,4 @@ jobs:
         with:
           name: Dijital-Korkut-APK
           path: apk/Dijital-Korkut.apk
-
+          if-no-files-found: error
